@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenn's Sushi — Concept 1: Neon Nights</title>
+
+  <!-- Google Fonts: Righteous for display, Outfit for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Righteous&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       RESET & BASE
+       Why: Normalize browser defaults so the dark theme renders consistently.
+       ========================================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #0D0D0D;
+      color: #FFFFFF;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       COLOR PALETTE — CSS Custom Properties
+       Why: Central place to manage the neon palette. Makes it easy to tweak
+       colors across the entire page from one location.
+       ========================================================================== */
+    :root {
+      --bg-primary: #0D0D0D;
+      --neon-pink: #FF2D78;
+      --neon-cyan: #00E5FF;
+      --warm-amber: #FFB347;
+      --neon-purple: #B24BF3;
+      --text-primary: #FFFFFF;
+      --text-muted: #B0B0B0;
+      --card-bg: #151515;
+    }
+
+    /* ==========================================================================
+       NEON GLOW KEYFRAMES
+       Why: Pulsing glow gives the page a "living neon sign" quality — the
+       subtle brightness oscillation mimics real gas-tube neon, which never
+       holds perfectly steady. This is the emotional core of the concept.
+       ========================================================================== */
+    @keyframes neonPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 7px var(--neon-pink),
+          0 0 20px var(--neon-pink),
+          0 0 42px var(--neon-pink),
+          0 0 80px var(--neon-pink);
+      }
+      50% {
+        text-shadow:
+          0 0 4px var(--neon-pink),
+          0 0 12px var(--neon-pink),
+          0 0 28px var(--neon-pink),
+          0 0 55px var(--neon-pink);
+      }
+    }
+
+    @keyframes neonPulseCyan {
+      0%, 100% {
+        text-shadow:
+          0 0 7px var(--neon-cyan),
+          0 0 18px var(--neon-cyan),
+          0 0 38px var(--neon-cyan);
+      }
+      50% {
+        text-shadow:
+          0 0 3px var(--neon-cyan),
+          0 0 10px var(--neon-cyan),
+          0 0 22px var(--neon-cyan);
+      }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 5px var(--neon-pink),
+          0 0 15px rgba(255, 45, 120, 0.4),
+          inset 0 0 5px rgba(255, 45, 120, 0.1);
+      }
+      50% {
+        box-shadow:
+          0 0 10px var(--neon-pink),
+          0 0 25px rgba(255, 45, 120, 0.6),
+          inset 0 0 10px rgba(255, 45, 120, 0.15);
+      }
+    }
+
+    /* Why: Soft ambient float adds subtle life to the hero tagline
+       without being distracting. Keeps the eye engaged. */
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Why: The CTA button border cycles through all neon accent colors
+       to draw the eye — it's the primary conversion element on the page. */
+    @keyframes borderCycle {
+      0%   { border-color: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink), 0 0 30px rgba(255, 45, 120, 0.3); }
+      33%  { border-color: var(--neon-cyan); box-shadow: 0 0 12px var(--neon-cyan), 0 0 30px rgba(0, 229, 255, 0.3); }
+      66%  { border-color: var(--neon-purple); box-shadow: 0 0 12px var(--neon-purple), 0 0 30px rgba(178, 75, 243, 0.3); }
+      100% { border-color: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink), 0 0 30px rgba(255, 45, 120, 0.3); }
+    }
+
+    /* ==========================================================================
+       CONCEPT ANNOTATION BAR
+       Why: This is a design-review artifact — tells the viewer which concept
+       they're looking at. Styled subtly so it doesn't compete with the design.
+       ========================================================================== */
+    .annotation-bar {
+      background: linear-gradient(90deg, rgba(178, 75, 243, 0.15), rgba(255, 45, 120, 0.15));
+      border-bottom: 1px solid rgba(178, 75, 243, 0.3);
+      padding: 8px 20px;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .annotation-bar span {
+      color: var(--neon-purple);
+    }
+
+    /* ==========================================================================
+       NAVIGATION
+       Why: Minimal fixed nav keeps wayfinding available without stealing
+       attention from the neon atmosphere. The translucent backdrop-filter
+       lets the dark mood bleed through while maintaining readability.
+       ========================================================================== */
+    nav {
+      position: fixed;
+      top: 33px; /* Below annotation bar */
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-logo {
+      font-family: 'Righteous', cursive;
+      font-size: 1.25rem;
+      color: var(--neon-pink);
+      text-shadow: 0 0 8px rgba(255, 45, 120, 0.5);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       Why: This is the emotional hook. The layered radial gradients simulate
+       distant neon light sources bleeding through darkness — like peeking
+       down a yokocho alley. The glow is warm enough (amber + pink) to feel
+       welcoming, not cold/intimidating.
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+
+      /* Multi-stop radial gradients simulate neon light spill from
+         different "signs" at varying distances. */
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255, 45, 120, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 30%, rgba(0, 229, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(178, 75, 243, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 60%, rgba(255, 179, 71, 0.04) 0%, transparent 40%),
+        var(--bg-primary);
+    }
+
+    /* Decorative vertical lines — suggest the narrow alley walls of a yokocho.
+       Purely atmospheric. */
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 45, 120, 0.15) 30%,
+        rgba(0, 229, 255, 0.1) 60%,
+        transparent 100%
+      );
+    }
+    .hero::before { left: 15%; }
+    .hero::after { right: 15%; }
+
+    .hero-title {
+      font-family: 'Righteous', cursive;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      color: var(--text-primary);
+      animation: neonPulse 3s ease-in-out infinite;
+      margin-bottom: 16px;
+      /* Why: Slight letter-spacing opens up the Righteous typeface
+         and lets the glow breathe between characters. */
+      letter-spacing: 0.04em;
+    }
+
+    .hero-tagline {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      letter-spacing: 0.08em;
+      animation: softFloat 4s ease-in-out infinite;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 16px 48px;
+      border: 2px solid var(--neon-pink);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+      animation: borderCycle 4s linear infinite;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: rgba(255, 45, 120, 0.12);
+      transform: scale(1.04);
+    }
+
+    /* ==========================================================================
+       SECTION SHARED STYLES
+       Why: Consistent vertical rhythm and max-width keep content readable
+       and maintain the "narrow alley" spatial metaphor.
+       ========================================================================== */
+    section {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-headline {
+      font-family: 'Righteous', cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* Why: The neon underline anchors each section headline visually and
+       uses the pink/cyan gradient to maintain brand continuity. */
+    .section-headline::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      margin: 16px auto 0;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(255, 45, 120, 0.4);
+    }
+
+    /* ==========================================================================
+       ABOUT SECTION
+       Why: Two-column layout on desktop gives breathing room to the text
+       and prevents wall-of-text fatigue. The left column carries the
+       emotional hook, the right column tells the story.
+       ========================================================================== */
+    .about {
+      /* Subtle top border to delineate from hero */
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Why: The decorative block on the left uses layered neon gradients
+       to create an abstract "neon sign" shape — replaces what would be
+       a photo in production. Keeps the file self-contained. */
+    .about-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 45, 120, 0.2), transparent 60%),
+        linear-gradient(225deg, rgba(0, 229, 255, 0.15), transparent 60%),
+        linear-gradient(315deg, rgba(178, 75, 243, 0.1), transparent 50%),
+        #111111;
+      border: 1px solid rgba(255, 45, 120, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative chopstick icon made with pure CSS */
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 60%;
+      background: linear-gradient(to bottom, var(--warm-amber), rgba(255, 179, 71, 0.2));
+      border-radius: 2px;
+      transform: rotate(-15deg) translateX(-8px);
+    }
+    .about-visual::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 60%;
+      background: linear-gradient(to bottom, var(--warm-amber), rgba(255, 179, 71, 0.2));
+      border-radius: 2px;
+      transform: rotate(15deg) translateX(8px);
+    }
+
+    .about-visual-label {
+      font-family: 'Righteous', cursive;
+      font-size: 1.5rem;
+      color: var(--warm-amber);
+      text-shadow: 0 0 12px rgba(255, 179, 71, 0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-text h3 {
+      font-family: 'Righteous', cursive;
+      font-size: 1.5rem;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+      animation: neonPulseCyan 4s ease-in-out infinite;
+    }
+
+    .about-text .about-sub {
+      font-size: 0.85rem;
+      color: var(--warm-amber);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       MENU HIGHLIGHTS SECTION
+       Why: Card-based layout makes scanability easy (users are deciding
+       what to order). Neon hover effects reward exploration and reinforce
+       the "discovery" feeling of wandering a yokocho.
+       ========================================================================== */
+    .menu {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 28px 24px;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Why: The hover state uses the full neon glow treatment — this is
+       the "discovery" moment. The card lights up like a sign turning on. */
+    .menu-card:hover {
+      border-color: var(--neon-pink);
+      box-shadow:
+        0 0 8px rgba(255, 45, 120, 0.3),
+        0 0 24px rgba(255, 45, 120, 0.1);
+      transform: translateY(-4px);
+    }
+
+    /* Decorative top-edge glow that appears on hover */
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .menu-card-name {
+      font-family: 'Righteous', cursive;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .menu-card-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--warm-amber);
+      text-shadow: 0 0 6px rgba(255, 179, 71, 0.3);
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+
+    .menu-card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* Why: The "Chef's Pick" badge highlights Jenn's Special Roll as
+       the one item that changes — creates urgency and a reason to return. */
+    .menu-card-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg-primary);
+      background: var(--warm-amber);
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       HOURS & LOCATION SECTION
+       Why: This section mimics a neon sign hanging in a window — the hours
+       are styled with glowing text to reinforce the yokocho aesthetic.
+       Practical info, presented with personality.
+       ========================================================================== */
+    .location {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .location-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hours-block {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 45, 120, 0.15);
+      border-radius: 8px;
+      padding: 36px 32px;
+      animation: borderGlow 4s ease-in-out infinite;
+    }
+
+    .hours-block h3 {
+      font-family: 'Righteous', cursive;
+      font-size: 1.3rem;
+      color: var(--neon-pink);
+      margin-bottom: 24px;
+      text-shadow: 0 0 10px rgba(255, 45, 120, 0.4);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.95rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-day {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .hours-time {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hours-time.closed {
+      color: var(--neon-pink);
+      font-weight: 600;
+      text-shadow: 0 0 6px rgba(255, 45, 120, 0.3);
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    /* Why: The neon icon circles give each contact item a "sign" quality.
+       Each uses a different accent color to break visual monotony and
+       make scanning fast — users associate color with info type. */
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-icon.address {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--neon-cyan);
+    }
+
+    .contact-icon.phone {
+      background: rgba(255, 179, 71, 0.1);
+      border: 1px solid rgba(255, 179, 71, 0.3);
+      color: var(--warm-amber);
+    }
+
+    .contact-icon.hours-icon {
+      background: rgba(178, 75, 243, 0.1);
+      border: 1px solid rgba(178, 75, 243, 0.3);
+      color: var(--neon-purple);
+    }
+
+    .contact-item-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item-value {
+      font-size: 1rem;
+      color: var(--text-primary);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .contact-item-value a {
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-item-value a:hover {
+      color: var(--neon-cyan);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       Why: Minimal footer — the page is a single-scroll experience, so the
+       footer just provides legal and social links. The gradient top border
+       echoes the decorative lines used throughout.
+       ========================================================================== */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-social a {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .footer-social a:hover {
+      color: var(--neon-pink);
+      text-shadow: 0 0 8px rgba(255, 45, 120, 0.4);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(176, 176, 176, 0.5);
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       MOBILE RESPONSIVE ADJUSTMENTS
+       Why: The neon concept must hold on small screens. We scale down glow
+       intensities slightly to avoid overwhelming smaller displays and
+       stack layouts vertically.
+       ========================================================================== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 20px;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 100px 20px 60px;
+      }
+
+      .hero-title {
+        /* Why: Reduce glow spread on mobile to prevent text from looking
+           blurry on smaller, denser screens. */
+        animation: neonPulseMobile 3s ease-in-out infinite;
+      }
+
+      section {
+        padding: 72px 20px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hours-block {
+        padding: 28px 24px;
+      }
+    }
+
+    /* Reduced glow for mobile screens */
+    @keyframes neonPulseMobile {
+      0%, 100% {
+        text-shadow:
+          0 0 5px var(--neon-pink),
+          0 0 14px var(--neon-pink),
+          0 0 30px var(--neon-pink);
+      }
+      50% {
+        text-shadow:
+          0 0 3px var(--neon-pink),
+          0 0 8px var(--neon-pink),
+          0 0 18px var(--neon-pink);
+      }
+    }
+
+    /* Very small screens — tighten spacing, simplify */
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero-cta {
+        padding: 14px 36px;
+        font-size: 0.875rem;
+      }
+
+      .hours-row {
+        font-size: 0.85rem;
+      }
+
+      .menu-card {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =======================================================================
+       ANNOTATION BAR
+       Design-review artifact: identifies the concept for stakeholders.
+       ======================================================================= -->
+  <div class="annotation-bar">
+    Concept 1: <span>Neon Nights</span> &mdash; Retro-Futurism Lens
+  </div>
+
+  <!-- =======================================================================
+       NAVIGATION
+       ======================================================================= -->
+  <nav>
+    <a href="#" class="nav-logo">Jenn's</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#find-us">Find Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- =======================================================================
+       HERO SECTION
+       The emotional entrance. Dark atmosphere, pulsing neon headline,
+       and a single clear call-to-action.
+       ======================================================================= -->
+  <section class="hero" id="hero">
+    <h1 class="hero-title">Jenn's Sushi</h1>
+    <p class="hero-tagline">Neighborhood sushi. Bold rolls. Good vibes.</p>
+    <a href="#menu" class="hero-cta">See the Menu</a>
+  </section>
+
+  <!-- =======================================================================
+       ABOUT SECTION
+       Establishes Jenn's personality and the bar's ethos. Two-column on
+       desktop: visual on left, story on right.
+       ======================================================================= -->
+  <section class="about" id="about">
+    <div class="section-headline">Fresh Fish. No Fuss.</div>
+    <div class="about-grid">
+      <div class="about-visual">
+        <span class="about-visual-label">&#127843;</span>
+      </div>
+      <div class="about-text">
+        <h3>Come as You Are</h3>
+        <div class="about-sub">Est. 2019 &middot; Portland, OR</div>
+        <p>
+          Jenn opened this spot because she wanted a place where great sushi
+          didn't require a dress code. No pretense, no velvet ropes, no
+          twelve-syllable descriptions of what you're eating. Just
+          damn good fish, creative rolls, and a neighborhood vibe where
+          regulars and first-timers feel equally at home. Grab a seat at
+          the bar, order a cold one, and let us take care of the rest.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MENU HIGHLIGHTS SECTION
+       Card grid showcasing signature items. Hover glow rewards browsing.
+       ======================================================================= -->
+  <section class="menu" id="menu">
+    <div class="section-headline">What's Rolling</div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <span class="menu-card-name">Dragon Roll</span>
+          <span class="menu-card-price">$16</span>
+        </div>
+        <p class="menu-card-desc">Shrimp tempura, avocado, eel &amp; unagi glaze. A crowd favorite for a reason.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <span class="menu-card-name">Spicy Tuna Crunch</span>
+          <span class="menu-card-price">$14</span>
+        </div>
+        <p class="menu-card-desc">Spicy tuna, tempura flakes, sriracha mayo. The perfect kick of heat and crunch.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <span class="menu-card-name">Salmon Nigiri</span>
+          <span class="menu-card-price">$8</span>
+        </div>
+        <p class="menu-card-desc">Two pieces of silky, fresh-cut salmon over seasoned rice. Simple. Perfect.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <span class="menu-card-name">Jenn's Special Roll</span>
+          <span class="menu-card-price">$18</span>
+        </div>
+        <p class="menu-card-desc">Chef's choice &mdash; changes weekly. Ask your server what Jenn's dreaming up this week.</p>
+        <span class="menu-card-badge">Chef's Pick</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <span class="menu-card-name">Edamame</span>
+          <span class="menu-card-price">$5</span>
+        </div>
+        <p class="menu-card-desc">Steamed and sea-salted. The perfect start while you decide what to roll with.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <span class="menu-card-name">Miso Soup</span>
+          <span class="menu-card-price">$4</span>
+        </div>
+        <p class="menu-card-desc">House-made dashi broth with tofu, wakame, and green onion. Warm and comforting.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       HOURS & LOCATION SECTION
+       Practical info styled with neon personality. Hours block glows like
+       a sign in a window.
+       ======================================================================= -->
+  <section class="location" id="find-us">
+    <div class="section-headline">Find Us</div>
+    <div class="location-grid">
+
+      <div class="hours-block">
+        <h3>Hours</h3>
+        <div class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time closed">Closed</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Tuesday &ndash; Thursday</span>
+          <span class="hours-time">11:30am &ndash; 9pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Friday &ndash; Saturday</span>
+          <span class="hours-time">11:30am &ndash; 10pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">12pm &ndash; 8pm</span>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <div class="contact-item">
+          <div class="contact-icon address">&#9906;</div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-value">
+              2847 SE Hawthorne Blvd<br>Portland, OR 97214
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon phone">&#9742;</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">
+              <a href="tel:+15035550147">(503) 555-0147</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon hours-icon">&#9733;</div>
+          <div>
+            <div class="contact-item-label">Vibe</div>
+            <div class="contact-item-value">
+              Walk-ins welcome. Always.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Yelp</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Jenn's Sushi &middot; Portland, OR</p>
+    </div>
+  </footer>
+
+</body>
+</html>

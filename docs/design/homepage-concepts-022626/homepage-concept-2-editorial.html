@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenn's Sushi — Concept 2: Street Type (Editorial)</title>
+
+  <!-- Google Fonts: Syne for display, DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       RESET & BASE
+       Using a minimal reset so the typography carries the entire design.
+       No framework — this is a pure typographic exercise.
+       ========================================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      /* Smooth scroll for anchor navigation between sections */
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ==========================================================================
+       COLOR TOKENS
+       High-contrast black/white base with a single bold accent.
+       The vermillion orange (#FF4D00) is deliberately appetizing and energetic —
+       it references Japanese torii gate vermillion and street food signage.
+       ========================================================================== */
+    :root {
+      --color-bg: #FAFAFA;
+      --color-text: #000000;
+      --color-accent: #FF4D00;
+      --color-muted: #8A8A8A;
+      --color-rule: #000000;
+
+      /* Typography scale — clamp() for fluid responsiveness without breakpoints */
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       ANNOTATION BAR
+       Subtle design-process banner. Uses the accent color at low opacity so it
+       reads as "design artifact" rather than site content.
+       ========================================================================== */
+    .annotation-bar {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .annotation-bar span {
+      color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       LAYOUT UTILITY
+       Max-width container keeps long lines readable — critical for editorial
+       typography. 1200px mirrors broadsheet column width at screen scale.
+       ========================================================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 64px);
+    }
+
+    /* ==========================================================================
+       NAVIGATION
+       Minimal top nav — editorial sites let the content speak. The nav is just
+       wayfinding, not decoration. Uppercase + letterspacing = magazine masthead.
+       ========================================================================== */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 2px solid var(--color-rule);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-text);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       The headline IS the design. Massive type at 15vw+ fills the viewport like
+       a magazine cover or Tokyo street banner. The scale says "confidence" — no
+       hero image needed when the typography is this bold.
+       ========================================================================== */
+    .hero {
+      padding: clamp(80px, 12vh, 160px) 0 clamp(60px, 8vh, 120px);
+      /* Generous vertical space lets the massive type breathe */
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      /*
+        15vw baseline, but clamp prevents it from being unreadable on mobile
+        or absurdly large on ultrawide. The type should always feel like it's
+        pushing against the edges of its container — that tension is the design.
+      */
+      font-size: clamp(64px, 15vw, 220px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-headline .accent {
+      /*
+        Only "SUSHI" gets the vermillion — draws the eye to the food, not the name.
+        Single-accent-color discipline keeps the palette tight and editorial.
+      */
+      color: var(--color-accent);
+    }
+
+    .hero-subhead {
+      font-family: var(--font-body);
+      font-size: clamp(16px, 2vw, 22px);
+      color: var(--color-muted);
+      margin-top: clamp(24px, 3vw, 40px);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-rule {
+      /* Thin horizontal rule — the editorial "cut line" */
+      border: none;
+      border-top: 1px solid var(--color-rule);
+      margin-top: clamp(32px, 4vw, 56px);
+    }
+
+    /* ==========================================================================
+       ABOUT SECTION
+       Asymmetric two-column layout references magazine feature spreads where a
+       pull-quote anchors the left gutter and body copy flows on the right.
+       The imbalance creates visual energy — symmetry would feel corporate.
+       ========================================================================== */
+    .about {
+      padding: clamp(64px, 10vh, 140px) 0;
+      border-bottom: 2px solid var(--color-rule);
+    }
+
+    .about-grid {
+      display: grid;
+      /*
+        Left column is narrower (pull-quote) — right column gets more space for
+        body text. The 5:7 ratio feels editorially intentional, not arbitrary.
+      */
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+
+    .about-pullquote {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(28px, 3.5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      /*
+        Sticky positioning lets the pull-quote follow the reader as they scroll
+        through longer body copy — a common editorial layout technique.
+      */
+      position: sticky;
+      top: 80px;
+    }
+
+    .about-pullquote::before {
+      /*
+        Oversized quotation mark as a decorative element — pure editorial styling.
+        The accent color ties it to the visual system without overwhelming.
+      */
+      content: "\201C";
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(60px, 8vw, 120px);
+      line-height: 0.6;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .about-body p {
+      margin-bottom: 1.5em;
+      font-size: clamp(16px, 1.2vw, 19px);
+      line-height: 1.75;
+      color: #222;
+    }
+
+    /*
+      Drop cap — the editorial signature move. An oversized first letter signals
+      "this is a feature story, not a blurb." It slows the reader down and
+      elevates the prose. Syne gives it geometric character.
+    */
+    .about-body p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(56px, 5vw, 80px);
+      float: left;
+      line-height: 0.75;
+      margin-right: 12px;
+      margin-top: 8px;
+      color: var(--color-text);
+    }
+
+    /* ==========================================================================
+       MENU SECTION
+       Pure typography — no cards, no boxes, no images. Each menu item is a line
+       of type, like a broadsheet price list or cafe chalkboard. The restraint
+       says "our food speaks for itself."
+       ========================================================================== */
+    .menu {
+      padding: clamp(64px, 10vh, 140px) 0;
+      border-bottom: 2px solid var(--color-rule);
+    }
+
+    .section-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(42px, 6vw, 90px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: clamp(40px, 5vw, 72px);
+      line-height: 1;
+    }
+
+    .section-headline .underline-accent {
+      /*
+        Vermillion underline on the headline — not a CSS underline (too thin)
+        but a thick drawn line that reads as a design element, like a magazine
+        section marker or a slash of editorial red pen.
+      */
+      display: inline-block;
+      border-bottom: 5px solid var(--color-accent);
+      padding-bottom: 8px;
+    }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-item {
+      padding: clamp(20px, 2.5vw, 32px) 0;
+      padding-left: 0;
+      border-bottom: 1px solid var(--color-rule);
+      /*
+        Left border slide-in on hover — a 3px vermillion bar that appears from
+        the left. Subtle but rewarding interaction that says "this is clickable
+        territory." Padding-left animates to make room.
+      */
+      border-left: 3px solid transparent;
+      transition: border-left-color 0.3s ease, padding-left 0.3s ease;
+      cursor: default;
+    }
+
+    .menu-item:first-child {
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .menu-item:hover {
+      border-left-color: var(--color-accent);
+      padding-left: 20px;
+    }
+
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(20px, 2vw, 28px);
+      letter-spacing: -0.01em;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(18px, 1.8vw, 24px);
+      /*
+        Price in accent color — draws the eye to value. In editorial food
+        features, the price is always a design element, never an afterthought.
+      */
+      color: var(--color-accent);
+      white-space: nowrap;
+    }
+
+    .menu-item-desc {
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1.1vw, 16px);
+      color: var(--color-muted);
+      margin-top: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       HOURS & LOCATION SECTION
+       Bold typographic treatment — the address is presented at headline scale
+       because in editorial design, factual information can BE the visual. Think
+       of how magazines typeset a restaurant address like a callout.
+       ========================================================================== */
+    .hours-location {
+      padding: clamp(64px, 10vh, 140px) 0;
+      border-bottom: 2px solid var(--color-rule);
+    }
+
+    .hours-location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid #E0E0E0;
+    }
+
+    .hours-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .hours-table td {
+      padding: 14px 0;
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.2vw, 18px);
+    }
+
+    .hours-table td:first-child {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      color: #444;
+    }
+
+    .hours-table .closed td:last-child {
+      color: var(--color-muted);
+      font-style: italic;
+    }
+
+    .location-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .location-address {
+      font-family: var(--font-display);
+      font-weight: 700;
+      /*
+        Address at display scale — editorial trick where mundane information
+        becomes the visual. The address doubles as a design element.
+      */
+      font-size: clamp(24px, 3vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .location-phone {
+      font-family: var(--font-body);
+      font-size: clamp(18px, 1.5vw, 24px);
+      color: var(--color-muted);
+    }
+
+    .location-phone a {
+      color: var(--color-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .location-phone a:hover {
+      color: var(--color-accent);
+    }
+
+    .sub-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(14px, 1.2vw, 16px);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+      /*
+        Sub-headlines use accent color as a section-label device,
+        like a magazine folio or running head.
+      */
+      color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       Minimal — the last word is quiet. A thin rule separates it from content.
+       Copyright + social links only. No clutter.
+       ========================================================================== */
+    .footer {
+      padding: clamp(32px, 4vw, 56px) 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-text);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       Editorial layouts must degrade gracefully. On mobile, the two-column
+       layouts stack, but the typographic scale (via clamp) handles most of
+       the heavy lifting without breakpoints. We only need one breakpoint
+       for the grid collapses.
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-pullquote {
+        position: static;
+        margin-bottom: 32px;
+      }
+
+      .hours-location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      /* On mobile, hero type can push even more aggressively */
+      .hero-headline {
+        font-size: clamp(56px, 18vw, 160px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Annotation bar: design-process artifact, not site content -->
+  <div class="annotation-bar">
+    Concept 2: <span>Street Type</span> &mdash; Editorial Lens
+  </div>
+
+  <!-- Navigation -->
+  <div class="container">
+    <nav class="nav">
+      <div class="nav-logo">Jenn's Sushi</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Hours</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ====================================================================
+       HERO
+       Massive type. No image. The name IS the visual. Inspired by magazine
+       covers where the masthead dominates and a single line of context anchors
+       the reader. White space is intentional — lets the type command attention.
+       ==================================================================== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <h1 class="hero-headline">
+        Jenn's<br><span class="accent">Sushi</span>
+      </h1>
+      <p class="hero-subhead">A neighborhood sushi bar on Hawthorne</p>
+      <hr class="hero-rule">
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       ABOUT
+       Asymmetric layout: pull-quote left, story right. The pull-quote is
+       the "hook" — editorial shorthand for "here's why you should care."
+       The drop cap on body text elevates casual copy to feature-article prose.
+       ==================================================================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <blockquote class="about-pullquote">
+          Great sushi doesn't need a dress code.
+        </blockquote>
+        <div class="about-body">
+          <p>Jenn opened this place because the neighborhood needed it &mdash; a spot where you can walk in wearing whatever, sit at the bar, and eat fish that was swimming yesterday. No pretension. No reservations. Just good sushi and good company.</p>
+          <p>Fresh fish arrives daily from the coast. The rice is seasoned by hand every morning. The regulars know to ask what's fresh, and the newcomers figure it out fast. Most of them become regulars.</p>
+          <p>This is a place for Tuesday dinners and Saturday celebrations. For first dates and family birthdays. For the person who eats here three times a week and still gets excited when they sit down.</p>
+          <p>Hawthorne has always been about community, character, and doing your own thing. Jenn's Sushi fits right in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MENU
+       Typographic list — no cards, no photos, no visual noise. Each item is
+       a line of confident type. The format references broadsheet price lists
+       and old-school diner menus where the food didn't need styling.
+       ==================================================================== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <h2 class="section-headline"><span class="underline-accent">The Menu</span></h2>
+
+      <ul class="menu-list">
+        <li class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Dragon Roll</span>
+            <span class="menu-item-price">$16</span>
+          </div>
+          <p class="menu-item-desc">Shrimp tempura, avocado, eel sauce, sesame</p>
+        </li>
+
+        <li class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Spicy Tuna Crunch</span>
+            <span class="menu-item-price">$14</span>
+          </div>
+          <p class="menu-item-desc">Yellowfin tuna, sriracha mayo, tempura flakes</p>
+        </li>
+
+        <li class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Salmon Nigiri (2pc)</span>
+            <span class="menu-item-price">$8</span>
+          </div>
+          <p class="menu-item-desc">Fresh Atlantic salmon, seasoned rice</p>
+        </li>
+
+        <li class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Jenn's Special Roll</span>
+            <span class="menu-item-price">$18</span>
+          </div>
+          <p class="menu-item-desc">Chef's choice, changes weekly</p>
+        </li>
+
+        <li class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Edamame</span>
+            <span class="menu-item-price">$5</span>
+          </div>
+          <p class="menu-item-desc">Sea salt, chili flakes</p>
+        </li>
+
+        <li class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Miso Soup</span>
+            <span class="menu-item-price">$4</span>
+          </div>
+          <p class="menu-item-desc">Tofu, wakame, scallion</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       HOURS & LOCATION
+       The address is presented at near-headline scale — in editorial design,
+       practical info can be the visual. The hours grid is clean and scannable.
+       ==================================================================== -->
+  <section class="hours-location" id="hours">
+    <div class="container">
+      <h2 class="section-headline"><span class="underline-accent">Visit</span></h2>
+
+      <div class="hours-location-grid">
+        <div>
+          <p class="sub-headline">Hours</p>
+          <table class="hours-table">
+            <tr>
+              <td>Tuesday &ndash; Thursday</td>
+              <td>11:30am &ndash; 9pm</td>
+            </tr>
+            <tr>
+              <td>Friday &ndash; Saturday</td>
+              <td>11:30am &ndash; 10pm</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>12pm &ndash; 8pm</td>
+            </tr>
+            <tr class="closed">
+              <td>Monday</td>
+              <td>Closed</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="location-block">
+          <div>
+            <p class="sub-headline">Location</p>
+            <p class="location-address">
+              2847 SE Hawthorne Blvd<br>
+              Portland, OR 97214
+            </p>
+          </div>
+          <div>
+            <p class="sub-headline">Phone</p>
+            <p class="location-phone"><a href="tel:+15035550147">(503) 555-0147</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       FOOTER
+       Quiet ending. Thin rule, copyright, social links. Nothing more.
+       The restraint is the point.
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy">&copy; 2026 Jenn's Sushi</p>
+        <ul class="footer-links">
+          <li><a href="#" aria-label="Jenn's Sushi on Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Jenn's Sushi on Yelp">Yelp</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

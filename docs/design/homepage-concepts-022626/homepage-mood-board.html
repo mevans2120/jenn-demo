@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jenn's Sushi — Homepage Mood Board</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;900&family=Outfit:wght@300;400;600;700&family=Righteous&family=Syne:wght@400;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #0D0D0D;
+      color: #FAFAFA;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== ANIMATED BACKGROUND GRAIN ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      pointer-events: none;
+    }
+
+    /* ===== UTILITY ===== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    /* ===== HERO / HEADER ===== */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(255, 45, 120, 0.12) 0%, rgba(0, 229, 255, 0.06) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #00E5FF;
+      margin-bottom: 1.5rem;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      font-family: 'Righteous', cursive;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #FF2D78 0%, #FFB347 50%, #00E5FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      color: rgba(250, 250, 250, 0.6);
+      margin-bottom: 3rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(250, 250, 250, 0.35);
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #FF2D78;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: rgba(250, 250, 250, 0.5);
+      margin-top: 0.75rem;
+      max-width: 600px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 45, 120, 0.4), rgba(0, 229, 255, 0.4), transparent);
+      margin: 0 auto;
+    }
+
+    /* ===== 01: EMOTIONAL TARGETS ===== */
+    .emotional-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .emotional-grid { grid-template-columns: 1fr; }
+    }
+
+    .emotion-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .emotion-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .emotion-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .emotion-card:hover::before { opacity: 1; }
+
+    .emotion-card--fun::before { background: radial-gradient(circle at 50% 120%, rgba(255, 45, 120, 0.1), transparent 70%); }
+    .emotion-card--bold::before { background: radial-gradient(circle at 50% 120%, rgba(255, 77, 0, 0.1), transparent 70%); }
+    .emotion-card--energetic::before { background: radial-gradient(circle at 50% 120%, rgba(0, 229, 255, 0.1), transparent 70%); }
+
+    .emotion-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .emotion-card h3 {
+      font-family: 'Righteous', cursive;
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .emotion-card--fun h3 { color: #FF2D78; }
+    .emotion-card--bold h3 { color: #FF4D00; }
+    .emotion-card--energetic h3 { color: #00E5FF; }
+
+    .emotion-card p {
+      color: rgba(250, 250, 250, 0.55);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* Reference Card */
+    .reference-card {
+      border: 1px solid rgba(255, 179, 71, 0.25);
+      border-radius: 12px;
+      padding: 3rem;
+      background: linear-gradient(135deg, rgba(255, 179, 71, 0.04), rgba(255, 45, 120, 0.02));
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .reference-card { grid-template-columns: 1fr; }
+    }
+
+    .reference-icon {
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .reference-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #FFB347;
+      margin-bottom: 0.5rem;
+    }
+
+    .reference-card p {
+      color: rgba(250, 250, 250, 0.6);
+      line-height: 1.8;
+    }
+
+    .reference-card .anti-ref {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .anti-ref-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #FF2D78;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid rgba(255, 45, 120, 0.3);
+    }
+
+    .anti-ref p {
+      color: rgba(250, 250, 250, 0.4);
+      font-style: italic;
+    }
+
+    /* ===== 02: COLOR PALETTES ===== */
+    .palettes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .palettes-grid { grid-template-columns: 1fr; }
+    }
+
+    .palette-card {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .palette-card:hover { transform: translateY(-4px); }
+
+    .palette-header {
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .palette-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .palette-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+
+    .swatch {
+      aspect-ratio: 1;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.6rem;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .swatch:hover { transform: scale(1.08); z-index: 2; }
+
+    .swatch-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+
+    .swatch-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .palette-usage {
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(250, 250, 250, 0.5);
+      line-height: 1.6;
+    }
+
+    /* Palette 1: Neon Nights */
+    .palette--neon .palette-header { background: rgba(255, 45, 120, 0.08); }
+    .palette--neon .palette-tag { background: rgba(255, 45, 120, 0.2); color: #FF2D78; }
+
+    /* Palette 2: Street Type */
+    .palette--street .palette-header { background: rgba(255, 77, 0, 0.08); }
+    .palette--street .palette-tag { background: rgba(255, 77, 0, 0.2); color: #FF4D00; }
+
+    /* Palette 3: Handmade */
+    .palette--handmade .palette-header { background: rgba(122, 182, 72, 0.08); }
+    .palette--handmade .palette-tag { background: rgba(122, 182, 72, 0.2); color: #7AB648; }
+
+    /* ===== 03: TYPOGRAPHY ===== */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .type-grid { grid-template-columns: 1fr; }
+    }
+
+    .type-card {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .type-card-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .type-card-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .type-card-body {
+      padding: 2rem 1.5rem;
+    }
+
+    .type-sample {
+      margin-bottom: 2rem;
+    }
+
+    .type-sample:last-child { margin-bottom: 0; }
+
+    .type-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(250, 250, 250, 0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    .type-scale-xl {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 0.25rem;
+    }
+
+    .type-scale-lg {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .type-scale-md {
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .type-scale-sm {
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .type-scale-xs {
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: rgba(250, 250, 250, 0.5);
+    }
+
+    /* ===== 04: NON-DIGITAL INSPIRATION ===== */
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .inspiration-grid { grid-template-columns: 1fr; }
+    }
+
+    .inspo-card {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .inspo-card:hover { transform: translateY(-4px); }
+
+    .inspo-visual {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Omoide Yokocho visual */
+    .inspo-visual--yokocho {
+      background: linear-gradient(180deg, #1a0a0a 0%, #2d1515 100%);
+    }
+
+    .yokocho-scene {
+      display: flex;
+      gap: 4px;
+      height: 100%;
+      width: 100%;
+      padding: 1rem;
+      align-items: flex-end;
+    }
+
+    .yokocho-lantern {
+      width: 28px;
+      border-radius: 50% / 40%;
+      position: relative;
+      animation: lantern-glow 3s ease-in-out infinite alternate;
+    }
+
+    .yokocho-lantern:nth-child(odd) { animation-delay: -1.5s; }
+
+    @keyframes lantern-glow {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .yokocho-sign {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .yokocho-sign span {
+      display: block;
+      font-size: 0.6rem;
+      padding: 0.15rem 0.3rem;
+      border-radius: 2px;
+      text-align: center;
+      writing-mode: vertical-rl;
+      height: 100%;
+      white-space: nowrap;
+    }
+
+    /* Noren visual */
+    .inspo-visual--noren {
+      background: linear-gradient(180deg, #1a1a2e 0%, #0f0f23 100%);
+    }
+
+    .noren-container {
+      display: flex;
+      gap: 6px;
+      height: 70%;
+      align-items: flex-start;
+    }
+
+    .noren-panel {
+      width: 50px;
+      height: 100%;
+      border-radius: 0 0 8px 8px;
+      position: relative;
+      animation: noren-sway 4s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .noren-panel:nth-child(2) { animation-delay: -0.5s; }
+    .noren-panel:nth-child(3) { animation-delay: -1s; }
+    .noren-panel:nth-child(4) { animation-delay: -1.5s; }
+    .noren-panel:nth-child(5) { animation-delay: -2s; }
+
+    @keyframes noren-sway {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    .noren-panel span {
+      writing-mode: vertical-rl;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Matchbox visual */
+    .inspo-visual--matchbox {
+      background: linear-gradient(135deg, #2d2418 0%, #1a1510 100%);
+    }
+
+    .matchbox {
+      width: 120px;
+      height: 160px;
+      border: 2px solid #E8883C;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      position: relative;
+      background: rgba(232, 136, 60, 0.05);
+    }
+
+    .matchbox::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(232, 136, 60, 0.3);
+      border-radius: 2px;
+    }
+
+    .matchbox-title {
+      font-family: 'Righteous', cursive;
+      font-size: 1.1rem;
+      color: #E8883C;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .matchbox-fish {
+      font-size: 2rem;
+      filter: grayscale(0.3);
+    }
+
+    .matchbox-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 0.7rem;
+      color: rgba(232, 136, 60, 0.6);
+      letter-spacing: 0.1em;
+    }
+
+    .inspo-card-body {
+      padding: 1.5rem;
+    }
+
+    .inspo-card-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .inspo-card-body .jp-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(250, 250, 250, 0.35);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .inspo-card-body p {
+      font-size: 0.9rem;
+      color: rgba(250, 250, 250, 0.55);
+      line-height: 1.7;
+    }
+
+    .inspo-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .inspo-keyword {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(250, 250, 250, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* ===== 05: COMPONENT EXAMPLES ===== */
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .components-grid { grid-template-columns: 1fr; }
+    }
+
+    .component-card {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .component-card-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .component-card-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .component-lens {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .component-demo {
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+    }
+
+    /* -- Neon Button Component -- */
+    .demo--neon { background: #0D0D0D; }
+
+    .neon-btn {
+      font-family: 'Righteous', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: #FF2D78;
+      background: transparent;
+      border: 2px solid #FF2D78;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .neon-btn::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(255, 45, 120, 0.3);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .neon-btn:hover {
+      color: #0D0D0D;
+      background: #FF2D78;
+      box-shadow:
+        0 0 20px rgba(255, 45, 120, 0.5),
+        0 0 60px rgba(255, 45, 120, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+      text-shadow: 0 0 10px rgba(13, 13, 13, 0.3);
+    }
+
+    .neon-btn:hover::before { opacity: 1; }
+
+    .neon-btn-alt {
+      font-family: 'Righteous', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: #00E5FF;
+      background: transparent;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 0.6rem 1.5rem;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .neon-btn-alt:hover {
+      background: rgba(0, 229, 255, 0.1);
+      border-color: #00E5FF;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+    }
+
+    .neon-demo-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(250, 250, 250, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-top: 2rem;
+    }
+
+    /* -- Editorial Heading Component -- */
+    .demo--editorial {
+      background: #FAFAFA;
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .editorial-heading {
+      position: relative;
+    }
+
+    .editorial-heading .overline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8A8A8A;
+      margin-bottom: 0.5rem;
+    }
+
+    .editorial-heading h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 0.95;
+      color: #000000;
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .editorial-heading h2 .accent {
+      color: #FF4D00;
+      display: block;
+      font-style: italic;
+      transition: transform 0.3s ease;
+    }
+
+    .editorial-heading:hover h2 .accent {
+      transform: translateX(10px);
+    }
+
+    .editorial-rule {
+      width: 60px;
+      height: 4px;
+      background: #FF4D00;
+      margin-top: 1.25rem;
+      transition: width 0.4s ease;
+    }
+
+    .editorial-heading:hover .editorial-rule {
+      width: 120px;
+    }
+
+    .editorial-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: #8A8A8A;
+      margin-top: 1rem;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .editorial-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .editorial-meta span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #8A8A8A;
+    }
+
+    /* -- Textured Card Component -- */
+    .demo--handmade {
+      background:
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M20 0v40M0 20h40' stroke='%23ddd5c8' stroke-width='0.3' opacity='0.3'/%3E%3C/svg%3E"),
+        #FFF8EE;
+      align-items: center;
+    }
+
+    .textured-card {
+      width: 100%;
+      max-width: 300px;
+      background: #FFFDF8;
+      border: 2px solid #2D2D2D;
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      position: relative;
+    }
+
+    .textured-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .textured-card:hover {
+      transform: rotate(-1deg) translateY(-4px);
+      box-shadow: 6px 6px 0 #2D2D2D;
+    }
+
+    .textured-card-img {
+      height: 80px;
+      background: linear-gradient(135deg, #7AB648 0%, #5a9030 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid #2D2D2D;
+      position: relative;
+    }
+
+    .textured-card-img span {
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .textured-card-body {
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .textured-card-body h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: #2D2D2D;
+      margin-bottom: 0.25rem;
+    }
+
+    .textured-card-body .price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #E8883C;
+      font-weight: 700;
+    }
+
+    .textured-card-body p {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.8rem;
+      color: #5C3D2E;
+      line-height: 1.6;
+      margin-top: 0.5rem;
+    }
+
+    .textured-card-footer {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px dashed rgba(45, 45, 45, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .handmade-btn {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: #FFFDF8;
+      background: #2D2D2D;
+      border: none;
+      padding: 0.35rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: 1px;
+    }
+
+    .handmade-btn:hover {
+      background: #E8883C;
+      transform: rotate(-1deg);
+    }
+
+    .textured-card-footer .stamp {
+      font-family: 'Caveat', cursive;
+      font-size: 0.75rem;
+      color: #7AB648;
+      border: 1px solid #7AB648;
+      padding: 0.1rem 0.4rem;
+      border-radius: 50%;
+      transform: rotate(-8deg);
+    }
+
+    /* ===== DESIGN LENSES OVERVIEW ===== */
+    .lenses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .lenses-grid { grid-template-columns: 1fr; }
+    }
+
+    .lens-card {
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .lens-card:hover { transform: translateY(-4px); }
+
+    .lens-card--neon {
+      background: linear-gradient(160deg, rgba(255, 45, 120, 0.08), rgba(0, 229, 255, 0.05));
+      border: 1px solid rgba(255, 45, 120, 0.2);
+    }
+
+    .lens-card--street {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 77, 0, 0.2);
+    }
+
+    .lens-card--handmade {
+      background: linear-gradient(160deg, rgba(122, 182, 72, 0.06), rgba(232, 136, 60, 0.04));
+      border: 1px solid rgba(122, 182, 72, 0.2);
+    }
+
+    .lens-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .lens-card--neon .lens-label { color: #FF2D78; background: rgba(255, 45, 120, 0.15); }
+    .lens-card--street .lens-label { color: #FF4D00; background: rgba(255, 77, 0, 0.15); }
+    .lens-card--handmade .lens-label { color: #7AB648; background: rgba(122, 182, 72, 0.15); }
+
+    .lens-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .lens-card--neon h3 { color: #FF2D78; }
+    .lens-card--street h3 { color: #FAFAFA; }
+    .lens-card--handmade h3 { color: #E8883C; }
+
+    .lens-card p {
+      font-size: 0.9rem;
+      color: rgba(250, 250, 250, 0.5);
+      line-height: 1.7;
+    }
+
+    .lens-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .lens-keywords span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(250, 250, 250, 0.4);
+    }
+
+    /* ===== FOOTER ===== */
+    .board-footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: rgba(250, 250, 250, 0.2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .board-footer p + p { margin-top: 0.5rem; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 45, 120, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 45, 120, 0.5); }
+  </style>
+</head>
+<body>
+
+  <!-- ============================== -->
+  <!-- HERO -->
+  <!-- ============================== -->
+  <header class="hero">
+    <span class="hero-label">Mood Board / Design Exploration</span>
+    <h1>Jenn's Sushi</h1>
+    <h2>Homepage Design Concepts &mdash; 3 Lenses</h2>
+    <div class="hero-meta">
+      <span>Date: Feb 26, 2026</span>
+      <span>Type: Neighborhood Sushi Bar</span>
+      <span>Phase: Visual Direction</span>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- 01: EMOTIONAL TARGETS -->
+  <!-- ============================== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">01 / Emotional Targets</span>
+        <h2 class="section-title">How should the site feel?</h2>
+        <p class="section-subtitle">Three core emotional targets driving every visual decision for Jenn's Sushi.</p>
+      </div>
+
+      <div class="emotional-grid">
+        <div class="emotion-card emotion-card--fun">
+          <span class="emotion-icon" aria-hidden="true">&#x1F3B2;</span>
+          <h3>Fun</h3>
+          <p>Not stiff, not corporate. The kind of place where you bring friends, try the secret menu, and stay for one more round of sake. The design should feel like a good night out.</p>
+        </div>
+
+        <div class="emotion-card emotion-card--bold">
+          <span class="emotion-icon" aria-hidden="true">&#x26A1;</span>
+          <h3>Bold</h3>
+          <p>Strong personality, confident choices. Big type, vivid color, unapologetic design. Jenn's doesn't whisper; it has presence. Every element earns its place.</p>
+        </div>
+
+        <div class="emotion-card emotion-card--energetic">
+          <span class="emotion-icon" aria-hidden="true">&#x1F525;</span>
+          <h3>Energetic</h3>
+          <p>Movement, rhythm, buzz. The open kitchen clatter, the sizzle of tempura, chefs calling out orders. The website should hum with that alive-in-the-moment energy.</p>
+        </div>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-icon" aria-hidden="true">&#x1F3EE;</div>
+        <div>
+          <h3>Non-Digital Reference: Tokyo Street Food Alley</h3>
+          <p>
+            Think Shinjuku at dusk. Narrow alleys stacked with glowing signs, smoke curling from yakitori grills,
+            the clink of glasses and overlapping conversations. Every doorway is an invitation. The energy is
+            magnetic &mdash; you don't just eat here, you discover. This is the sensory anchor for Jenn's Sushi:
+            not a precious omakase temple, but a neighborhood gem with real character.
+          </p>
+          <div class="anti-ref">
+            <span class="anti-ref-label">Anti-Reference</span>
+            <p>Not overly fancy. Not intimidating or pretentious. No stiff white-tablecloth energy, no gatekeeping. Jenn's is approachable &mdash; the sushi spot where regulars wave at each other and families come on Tuesdays.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- DESIGN LENSES OVERVIEW -->
+  <!-- ============================== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">Lenses Overview</span>
+        <h2 class="section-title">Three Directions</h2>
+        <p class="section-subtitle">Each lens interprets the emotional targets through a different visual language.</p>
+      </div>
+
+      <div class="lenses-grid">
+        <div class="lens-card lens-card--neon">
+          <span class="lens-label">Lens 01</span>
+          <h3>Neon Nights</h3>
+          <p>Retro-futurism meets Tokyo nightlife. Dark backgrounds, electric color, glowing edges. The website as a neon-lit alleyway you want to walk down.</p>
+          <div class="lens-keywords">
+            <span>Neon Glow</span>
+            <span>Dark Mode</span>
+            <span>Retro-Future</span>
+            <span>Electric</span>
+            <span>Night Market</span>
+          </div>
+        </div>
+
+        <div class="lens-card lens-card--street">
+          <span class="lens-label">Lens 02</span>
+          <h3>Street Type</h3>
+          <p>Editorial energy meets street culture. Magazine-bold typography, high contrast black and white, punchy vermillion accents. Design that reads like a headline.</p>
+          <div class="lens-keywords">
+            <span>Editorial</span>
+            <span>Asymmetric</span>
+            <span>Bold Type</span>
+            <span>High Contrast</span>
+            <span>Magazine</span>
+          </div>
+        </div>
+
+        <div class="lens-card lens-card--handmade">
+          <span class="lens-label">Lens 03</span>
+          <h3>Handmade</h3>
+          <p>Brutalist bones with organic soul. Raw textures, hand-drawn warmth, earthy tones. The neighborhood joint where every imperfection is intentional.</p>
+          <div class="lens-keywords">
+            <span>Texture</span>
+            <span>Hand-Drawn</span>
+            <span>Wabi-Sabi</span>
+            <span>Earthy</span>
+            <span>Neighborhood</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- 02: COLOR PALETTES -->
+  <!-- ============================== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">02 / Color Palettes</span>
+        <h2 class="section-title">Three Palettes, Three Moods</h2>
+        <p class="section-subtitle">Each palette creates a fundamentally different atmosphere. Hover on swatches to inspect.</p>
+      </div>
+
+      <div class="palettes-grid">
+        <!-- Neon Nights Palette -->
+        <div class="palette-card palette--neon">
+          <div class="palette-header">
+            <span class="palette-name">Neon Nights</span>
+            <span class="palette-tag">Retro-Futurism</span>
+          </div>
+          <div class="palette-swatches">
+            <div class="swatch" style="background: #0D0D0D;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.5);">Dark Base</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.7);">#0D0D0D</span>
+            </div>
+            <div class="swatch" style="background: #FF2D78;">
+              <span class="swatch-label" style="color: rgba(0,0,0,0.6);">Hot Pink</span>
+              <span class="swatch-hex" style="color: rgba(0,0,0,0.8);">#FF2D78</span>
+            </div>
+            <div class="swatch" style="background: #00E5FF;">
+              <span class="swatch-label" style="color: rgba(0,0,0,0.6);">Elec. Cyan</span>
+              <span class="swatch-hex" style="color: rgba(0,0,0,0.8);">#00E5FF</span>
+            </div>
+            <div class="swatch" style="background: #FFB347;">
+              <span class="swatch-label" style="color: rgba(0,0,0,0.6);">Warm Amber</span>
+              <span class="swatch-hex" style="color: rgba(0,0,0,0.8);">#FFB347</span>
+            </div>
+            <div class="swatch" style="background: #B24BF3;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.7);">Neon Purple</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.9);">#B24BF3</span>
+            </div>
+          </div>
+          <div class="palette-usage">
+            Dark base for immersive atmosphere. Hot pink and cyan as primary accents competing for attention like neon signs. Amber for warmth and hunger cues. Purple for depth and nightlife energy.
+          </div>
+        </div>
+
+        <!-- Street Type Palette -->
+        <div class="palette-card palette--street">
+          <div class="palette-header">
+            <span class="palette-name">Street Type</span>
+            <span class="palette-tag">Editorial</span>
+          </div>
+          <div class="palette-swatches">
+            <div class="swatch" style="background: #000000;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.5);">Pure Black</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.7);">#000000</span>
+            </div>
+            <div class="swatch" style="background: #FAFAFA;">
+              <span class="swatch-label" style="color: rgba(0,0,0,0.5);">Off-White</span>
+              <span class="swatch-hex" style="color: rgba(0,0,0,0.7);">#FAFAFA</span>
+            </div>
+            <div class="swatch" style="background: #FF4D00;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.7);">Vermillion</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.9);">#FF4D00</span>
+            </div>
+            <div class="swatch" style="background: #8A8A8A;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.6);">Warm Gray</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.8);">#8A8A8A</span>
+            </div>
+          </div>
+          <div class="palette-usage">
+            Maximum contrast, minimum decoration. Pure black and off-white create the editorial canvas. Vermillion is the sole accent &mdash; used sparingly for maximum impact. Gray handles secondary information without competing.
+          </div>
+        </div>
+
+        <!-- Handmade Palette -->
+        <div class="palette-card palette--handmade">
+          <div class="palette-header">
+            <span class="palette-name">Handmade</span>
+            <span class="palette-tag">Brutalist / Organic</span>
+          </div>
+          <div class="palette-swatches">
+            <div class="swatch" style="background: #FFF8EE;">
+              <span class="swatch-label" style="color: rgba(45,45,45,0.6);">Warm Cream</span>
+              <span class="swatch-hex" style="color: rgba(45,45,45,0.8);">#FFF8EE</span>
+            </div>
+            <div class="swatch" style="background: #7AB648;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.7);">Wasabi</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.9);">#7AB648</span>
+            </div>
+            <div class="swatch" style="background: #2D2D2D;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.5);">Charcoal</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.7);">#2D2D2D</span>
+            </div>
+            <div class="swatch" style="background: #E8883C;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.7);">Ginger</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.9);">#E8883C</span>
+            </div>
+            <div class="swatch" style="background: #5C3D2E;">
+              <span class="swatch-label" style="color: rgba(255,255,255,0.6);">Soy Brown</span>
+              <span class="swatch-hex" style="color: rgba(255,255,255,0.8);">#5C3D2E</span>
+            </div>
+          </div>
+          <div class="palette-usage">
+            Warm cream base feels like unbleached paper. Wasabi green and ginger orange are pulled directly from the plate. Charcoal grounds the layout. Soy brown adds depth &mdash; the palette of ingredients, not screens.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- 03: TYPOGRAPHY SAMPLES -->
+  <!-- ============================== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">03 / Typography</span>
+        <h2 class="section-title">Type Sets Voice</h2>
+        <p class="section-subtitle">Each lens uses a distinct type pairing to establish personality. Real content, real sizes.</p>
+      </div>
+
+      <div class="type-grid">
+        <!-- Neon Nights Type -->
+        <div class="type-card">
+          <div class="type-card-header">
+            <h3 style="color: #FF2D78;">Neon Nights</h3>
+            <span class="palette-tag" style="background: rgba(255,45,120,0.15); color: #FF2D78;">Righteous + Outfit</span>
+          </div>
+          <div class="type-card-body">
+            <div class="type-sample">
+              <div class="type-meta">Display / Righteous / 4rem</div>
+              <div class="type-scale-xl" style="font-family: 'Righteous', cursive; color: #FF2D78;">
+                Fresh Catch Daily
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Heading / Righteous / 2rem</div>
+              <div class="type-scale-lg" style="font-family: 'Righteous', cursive; color: #00E5FF;">
+                Omakase Specials
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Body / Outfit / 1.1rem / Regular</div>
+              <div class="type-scale-md" style="font-family: 'Outfit', sans-serif; color: rgba(250,250,250,0.7);">
+                Our chefs source the freshest fish from Tsukiji-trained suppliers every morning. From buttery toro to bright hamachi, each piece is cut to order.
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Small / Outfit / 0.75rem / Light</div>
+              <div class="type-scale-xs" style="font-family: 'Outfit', sans-serif; font-weight: 300;">
+                Tue-Sun 5pm-11pm &bull; Walk-ins welcome &bull; 1247 Valencia St, SF
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Street Type Type -->
+        <div class="type-card">
+          <div class="type-card-header">
+            <h3 style="color: #FF4D00;">Street Type</h3>
+            <span class="palette-tag" style="background: rgba(255,77,0,0.15); color: #FF4D00;">Syne + DM Sans</span>
+          </div>
+          <div class="type-card-body">
+            <div class="type-sample">
+              <div class="type-meta">Display / Syne / 800 / 4rem</div>
+              <div class="type-scale-xl" style="font-family: 'Syne', sans-serif; font-weight: 800; color: #FAFAFA;">
+                Roll With It
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Heading / Syne / 700 / 2rem</div>
+              <div class="type-scale-lg" style="font-family: 'Syne', sans-serif; font-weight: 700; color: #FF4D00;">
+                The Menu
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Body / DM Sans / 1.1rem / Regular</div>
+              <div class="type-scale-md" style="font-family: 'DM Sans', sans-serif; color: rgba(250,250,250,0.7);">
+                Jenn's has been rolling since 2019. What started as a 12-seat counter is now the neighborhood's favorite spot for handrolls, cold sake, and good company.
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Small / DM Sans / 0.75rem</div>
+              <div class="type-scale-xs" style="font-family: 'DM Sans', sans-serif;">
+                No reservations needed &bull; Happy hour 5-7 daily &bull; Kids menu available
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Handmade Type -->
+        <div class="type-card">
+          <div class="type-card-header">
+            <h3 style="color: #7AB648;">Handmade</h3>
+            <span class="palette-tag" style="background: rgba(122,182,72,0.15); color: #7AB648;">Caveat + JetBrains + Nunito</span>
+          </div>
+          <div class="type-card-body">
+            <div class="type-sample">
+              <div class="type-meta">Handwritten Accent / Caveat / 700 / 3.5rem</div>
+              <div class="type-scale-xl" style="font-family: 'Caveat', cursive; font-weight: 700; color: #E8883C; transform: rotate(-1deg);">
+                Come hungry, leave happy
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Structured Heading / JetBrains Mono / 700 / 1.5rem</div>
+              <div class="type-scale-lg" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #FFF8EE; text-transform: uppercase; letter-spacing: 0.05em;">
+                Today's Board
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Body / Nunito / 1.1rem / Regular</div>
+              <div class="type-scale-md" style="font-family: 'Nunito', sans-serif; color: rgba(250,250,250,0.7);">
+                Everything at Jenn's is made by hand, start to finish. Our rice is seasoned the old way, our nori is toasted daily, and our wasabi is freshly grated tableside.
+              </div>
+            </div>
+            <div class="type-sample">
+              <div class="type-meta">Detail / Nunito / 0.75rem + Caveat annotation</div>
+              <div class="type-scale-xs" style="font-family: 'Nunito', sans-serif;">
+                Open since 2019 &bull; Family-owned &bull; All fish sustainable
+                <span style="font-family: 'Caveat', cursive; font-size: 1rem; color: #7AB648; margin-left: 0.5rem;">&larr; always!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- 04: NON-DIGITAL INSPIRATION -->
+  <!-- ============================== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">04 / Non-Digital Inspiration</span>
+        <h2 class="section-title">Off-Screen References</h2>
+        <p class="section-subtitle">The physical world that informs our digital decisions. Textures, spaces, and objects you can hold.</p>
+      </div>
+
+      <div class="inspiration-grid">
+        <!-- Omoide Yokocho -->
+        <div class="inspo-card">
+          <div class="inspo-visual inspo-visual--yokocho">
+            <div class="yokocho-scene">
+              <div class="yokocho-lantern" style="background: radial-gradient(ellipse, #ff6b4a, #cc3300); height: 55%; border-radius: 50% / 40%;"></div>
+              <div class="yokocho-sign">
+                <span style="background: #FF2D78; color: #fff; font-family: 'Righteous', cursive; height: 80px;">SUSHI</span>
+              </div>
+              <div class="yokocho-lantern" style="background: radial-gradient(ellipse, #ffe0a0, #ffb347); height: 45%; border-radius: 50% / 40%;"></div>
+              <div class="yokocho-sign">
+                <span style="background: #00E5FF; color: #000; font-family: 'Righteous', cursive; height: 100px;">SAKE</span>
+              </div>
+              <div class="yokocho-lantern" style="background: radial-gradient(ellipse, #ff8fa0, #FF2D78); height: 50%; border-radius: 50% / 40%;"></div>
+              <div class="yokocho-sign">
+                <span style="background: #FFB347; color: #000; font-family: 'Caveat', cursive; height: 70px; font-size: 0.7rem;">RAMEN</span>
+              </div>
+              <div class="yokocho-lantern" style="background: radial-gradient(ellipse, #c4a0ff, #B24BF3); height: 60%; border-radius: 50% / 40%;"></div>
+              <div class="yokocho-sign">
+                <span style="background: #B24BF3; color: #fff; font-family: 'Righteous', cursive; height: 90px; font-size: 0.55rem;">OPEN</span>
+              </div>
+              <div class="yokocho-lantern" style="background: radial-gradient(ellipse, #ffb0b0, #ff6b4a); height: 40%; border-radius: 50% / 40%;"></div>
+            </div>
+          </div>
+          <div class="inspo-card-body">
+            <h3>Omoide Yokocho</h3>
+            <span class="jp-name">Shinjuku, Tokyo &mdash; "Memory Lane"</span>
+            <p>
+              Cramped alleys barely wide enough for two people. Smoke curling from tiny grills,
+              hand-brushed signs competing for attention, red lanterns swaying overhead. Each stall seats
+              maybe six. The energy is dense, warm, and magnetic. You don't plan a trip here &mdash; you stumble in
+              and stay for hours.
+            </p>
+            <div class="inspo-keywords">
+              <span class="inspo-keyword">Density</span>
+              <span class="inspo-keyword">Glow</span>
+              <span class="inspo-keyword">Layered Signs</span>
+              <span class="inspo-keyword">Smoke</span>
+              <span class="inspo-keyword">Discovery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Noren Curtains -->
+        <div class="inspo-card">
+          <div class="inspo-visual inspo-visual--noren">
+            <div class="noren-container">
+              <div class="noren-panel" style="background: linear-gradient(180deg, #1a3a5c, #0f2440); border-top: 3px solid #2a5a8c;">
+                <span style="color: rgba(255,255,255,0.4);">&#x9BAE;</span>
+              </div>
+              <div class="noren-panel" style="background: linear-gradient(180deg, #1a3a5c, #0f2440); border-top: 3px solid #2a5a8c;">
+                <span style="color: rgba(255,255,255,0.4);">&#x5BFF;</span>
+              </div>
+              <div class="noren-panel" style="background: linear-gradient(180deg, #1a3a5c, #0f2440); border-top: 3px solid #2a5a8c;">
+                <span style="color: rgba(255,255,255,0.4);">&#x53F8;</span>
+              </div>
+              <div class="noren-panel" style="background: linear-gradient(180deg, #1a3a5c, #0f2440); border-top: 3px solid #2a5a8c;">
+                <span style="color: rgba(255,255,255,0.6); font-size: 1.2rem;">&#x9B5A;</span>
+              </div>
+              <div class="noren-panel" style="background: linear-gradient(180deg, #1a3a5c, #0f2440); border-top: 3px solid #2a5a8c;">
+                <span style="color: rgba(255,255,255,0.4);">&#x559C;</span>
+              </div>
+            </div>
+          </div>
+          <div class="inspo-card-body">
+            <h3>Izakaya Noren Curtains</h3>
+            <span class="jp-name">Traditional fabric door curtains</span>
+            <p>
+              Split fabric panels hanging in doorways, dyed with indigo, stamped with the house name.
+              They billow with the breeze, revealing glimpses of the warm interior. Imperfect beauty &mdash;
+              frayed edges, faded dye, years of hands pushing through. The threshold between street
+              and sanctuary.
+            </p>
+            <div class="inspo-keywords">
+              <span class="inspo-keyword">Fabric Texture</span>
+              <span class="inspo-keyword">Indigo Dye</span>
+              <span class="inspo-keyword">Imperfection</span>
+              <span class="inspo-keyword">Threshold</span>
+              <span class="inspo-keyword">Wabi-Sabi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matchbox Art -->
+        <div class="inspo-card">
+          <div class="inspo-visual inspo-visual--matchbox">
+            <div class="matchbox">
+              <div class="matchbox-subtitle">EST. 2019</div>
+              <div class="matchbox-fish" aria-hidden="true">&#x1F363;</div>
+              <div class="matchbox-title">JENN'S SUSHI</div>
+              <div class="matchbox-subtitle">NEIGHBORHOOD BAR</div>
+            </div>
+          </div>
+          <div class="inspo-card-body">
+            <h3>Vintage Matchbox Art</h3>
+            <span class="jp-name">Mid-century Japanese graphic design</span>
+            <p>
+              Tiny canvases of bold graphic design. Restaurant matchboxes from 1950s-70s Japan
+              packed entire brand identities into 2 inches: stylized fish, geometric patterns,
+              hand-lettered names. Maximum impact in minimum space. Constraints that forced
+              creativity. The original micro-branding.
+            </p>
+            <div class="inspo-keywords">
+              <span class="inspo-keyword">Micro Scale</span>
+              <span class="inspo-keyword">Bold Graphics</span>
+              <span class="inspo-keyword">Constraint</span>
+              <span class="inspo-keyword">Hand-Lettered</span>
+              <span class="inspo-keyword">Collectible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- 05: COMPONENT EXAMPLES -->
+  <!-- ============================== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">05 / Component Examples</span>
+        <h2 class="section-title">Interactive Previews</h2>
+        <p class="section-subtitle">Hover and interact. Each component demonstrates a lens in action with real content.</p>
+      </div>
+
+      <div class="components-grid">
+        <!-- Neon Button -->
+        <div class="component-card">
+          <div class="component-card-header">
+            <h3>Neon Glow Button</h3>
+            <span class="component-lens" style="background: rgba(255,45,120,0.15); color: #FF2D78;">Neon Nights</span>
+          </div>
+          <div class="component-demo demo--neon">
+            <button class="neon-btn">View Tonight's Menu</button>
+            <button class="neon-btn-alt">Reserve a Seat</button>
+            <span class="neon-demo-label">Hover for full glow effect</span>
+          </div>
+        </div>
+
+        <!-- Editorial Heading -->
+        <div class="component-card">
+          <div class="component-card-header">
+            <h3>Editorial Heading</h3>
+            <span class="component-lens" style="background: rgba(255,77,0,0.15); color: #FF4D00;">Street Type</span>
+          </div>
+          <div class="component-demo demo--editorial">
+            <div class="editorial-heading">
+              <div class="overline">Since 2019</div>
+              <h2>
+                The Neighborhood
+                <span class="accent">Sushi Bar.</span>
+              </h2>
+              <div class="editorial-rule"></div>
+              <p class="editorial-body">
+                No pretense, no reservations, no dress code. Just exceptional fish, sharp knives, and the best sake list on the block.
+              </p>
+              <div class="editorial-meta">
+                <span>12 Seats at the Bar</span>
+                <span>Open 7 Days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Textured Card -->
+        <div class="component-card">
+          <div class="component-card-header">
+            <h3>Textured Menu Card</h3>
+            <span class="component-lens" style="background: rgba(122,182,72,0.15); color: #7AB648;">Handmade</span>
+          </div>
+          <div class="component-demo demo--handmade">
+            <div class="textured-card">
+              <div class="textured-card-img">
+                <span aria-hidden="true">&#x1F363;</span>
+              </div>
+              <div class="textured-card-body">
+                <h3>Salmon Belly Nigiri</h3>
+                <span class="price">$6.50 / piece</span>
+                <p>Wild-caught King salmon belly, lightly torched with house ponzu and microgreens. Melts before you can think about it.</p>
+              </div>
+              <div class="textured-card-footer">
+                <button class="handmade-btn">Add to Order</button>
+                <span class="stamp">Fresh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================== -->
+  <!-- FOOTER -->
+  <!-- ============================== -->
+  <footer class="board-footer">
+    <p>Jenn's Sushi &mdash; Homepage Mood Board &mdash; February 26, 2026</p>
+    <p>3 Lenses: Neon Nights / Street Type / Handmade</p>
+    <p>Design exploration document &mdash; not final direction</p>
+  </footer>
+
+</body>
+</html>
